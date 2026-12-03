@@ -1,79 +1,71 @@
-# Portfolio design research
+# Animated portfolio research
 
-I reviewed 65 public portfolios before redesigning the site, using the [Framer Portfolio Gallery](https://www.framer.com/community/gallery/categories/portfolio/) and the [developer portfolio directory](https://github.com/emmabostian/developer-portfolios) as starting points. The review focused on homepage structure, how each portfolio introduces its owner, and how visitors get from the work to a demo, source link, or contact. This was a reference review of public pages, not a performance or accessibility audit of the examples.
+Reviewed 56 portfolios using the [Landing Love portfolio archive](https://www.landing.love/categories/portfolio/) and its animation breakdowns. The table records the motion patterns documented for each site. The selection spans creative developers, designers, photographers, and studios. It is a reference set for this portfolio's animation, not a ranking or a full accessibility audit.
 
-## Decisions applied to Rajan’s site
+## Applied to Rajan’s portfolio
 
-- Lead with a name, role, and short introduction. Brittany Chiang and Cassidy Williams make their identity immediately clear. Here the introduction pairs Rajan’s existing portrait with a plain description of his React and Node.js work.
-- Put selected work directly after the introduction. Amos Cimpean, Jason Nguyen, and Huy Phan give projects early placement and visual space. The layout uses Rajan’s existing project artwork and puts the project name, what it does, and the technology immediately alongside it.
-- Give project links clear labels. Tania Rascia’s project index separates demos and source links. Rajan’s cards now point to each application and its corresponding repository.
-- Let background and contact follow the work. Siddhant Baghel and Sarah Drasner make professional context and next steps easy to find. Here that means a short bio, tools, certifications, education, and direct email, GitHub, LinkedIn, and résumé links.
-- Keep the visual emphasis on the work. Reference sites ranged from imagery-led presentations like David Lineton’s to Bruno Simon’s immersive experience. The portfolio uses a single high-contrast hero and responsive cards so visitors can scan and open the work quickly.
+- [Daiki Fujita](https://www.landing.love/sites/daikifujita-2/) and [Dave Holloway](https://www.landing.love/sites/daveholloway/) use a featured-work viewer so one project can hold attention at a time. Rajan’s four projects now snap into view horizontally, with their original descriptions and links visible beside the artwork.
+- [Phantom](https://www.landing.love/sites/ppphantom/) uses a thumbnail strip to change the featured image. The new carousel uses a thumbnail per project, a current-position counter, and Previous and Next controls. It also accepts swipe and keyboard input.
+- [Huy Phan](https://www.landing.love/sites/huyml-2/) and [Hon Tran](https://www.landing.love/sites/hontran-2/) use separate timing for text and visuals. The original cyan hero now gives its heading lines separate entrances and reveals the existing portrait inside the camera frame.
+- [Filip Zrnzević](https://www.landing.love/sites/filip/) uses drag to make a gallery feel tactile. This version uses native horizontal scrolling and a short artwork scale transition so motion follows the visitor’s input. The carousel stays on the selected project and honors reduced-motion preferences.
 
-## Portfolios reviewed
+## References
 
-1. [Amos Cimpean – Independent Design Studio](https://amoscimpean.com/)
-2. [Jeremie Bouchard - Director + Editor](https://jeremiebouchard.com/)
-3. [—zulfiqar islahqamat | engineering & design voyager](https://zizouinvoid.me/)
-4. [Kris Andrew Small](https://krisandrewsmall.com/)
-5. [Anna Kurilets - Framer Developer & UI/UX Designer](https://annakurilets.com/)
-6. [LUUK WALSCHOT](https://luukwalschot.com/)
-7. [Akshat Singh Portfolio](https://akshattt.com/)
-8. [Sebastian Camargo — Blackwork Tattoo Artist from Toronto](https://sebastiancamargo.com/)
-9. [Oscar Pecher](https://www.oscarpecher.com/)
-10. [LUIS GUTIERREZ | Industrial Design Director](https://luisgutierrezid.com/)
-11. [Hire Siddhant Baghel · Product designer](https://siddhantbaghel.com/)
-12. [adam jakubowski](https://adamjakubowski.pl/)
-13. [Yen Dang Art Direction](https://missyendang.com/)
-14. [Idris Vale — Digital paintings](https://idrisvale.com/)
-15. [Nikita Efimenko Tokaryev — Visual / Interactive Designer](https://efiniki.com/)
-16. [Adela Bacova Studio](https://www.adelabacova.cz/)
-17. [Reina Mardini](https://www.reinamardini.com/)
-18. [Tom Brown | Digital Design Services](https://www.tombrown.design/)
-19. [Fudali Studio | Digital & Brand Design for Startups](https://fudali.studio/)
-20. [Taliahhh | Creative Lead & Multi-Disciplinary Artist](https://www.taliahhh.com/)
-21. [Mona Salminen](https://www.monasalminen.fi/)
-22. [Emporia Meng](https://emporiameng.com/)
-23. [Justin Bettman | Photographer & Director](https://justinbettman.com/)
-24. [Design that converts more users, build trust, and turns traffic into real business results](https://heykuba.com/)
-25. [Design That's Crazy Good – Crazy Creative by Nick Jacoy](https://crazycreative.design/)
-26. [Natasha Lee — Director & Photographer](https://bynatasha.net/)
-27. [Alejandro Mejias](https://www.alejandromejias.com.au/)
-28. [Julia Oleksy](https://juliaoleksy.com/)
-29. [PAM'S](https://pams.studio/)
-30. [Domenico Griffo - Brand & Web Designer](https://domenicogriffo.com/)
-31. [Home](https://www.studio-mirabelli.com/)
-32. [Still Life Photographer and Director in London | David Lineton](https://davidlineton.com/)
-33. [Favio Vinson - film director](https://www.faviovinson.com/)
-34. [J.P.Trindade ∙ Creativity+Design](https://jptrindade.com/)
-35. [Cybele Malinowski | Photographer & Director](https://cybelemalinowski.com/)
-36. [Darius Dan - Freelance Designer](https://www.dariusdan.com/)
-37. [Jason Nguyen | Digital Designer](https://jason-ng.space/)
-38. [Zachery (Zac) Nielson - Entrepreneur & Designer](https://zacnielson.com/)
-39. [Bertfolio](https://bert.design/)
-40. [Gage Zanghi – New York-based Director and DP](https://www.gagezanghi.com/)
-41. [JANIS SNE](https://janissne.com/)
-42. [Paulina Kowol | DOP](https://www.paulinakowol.com/)
-43. [Max Henningsson](https://maxhenningsson.com/)
-44. [Abhijit Rout – Creative Designer](https://www.abhijitrout.in/)
-45. [Kelli Martin Hair](https://kellimartinhair.com/)
-46. [Huy Phan - Award-winning designer](https://huyml.co/)
-47. [55N — Brand & Digital Design Studio in Amsterdam](https://55n.studio/)
-48. [YanXin Zhang - Turning Creative Chaos into Reality](https://yanxinzhang.com/)
-49. [Brittany Chiang](https://brittanychiang.com/)
-50. [Sindre Sorhus](https://sindresorhus.com/)
-51. [Bruno's](https://bruno-simon.com/)
-52. [Jhey Tompkins](https://www.jhey.dev/)
-53. [Adham Dannaway | Product designer & front end developer](https://www.adhamdannaway.com/)
-54. [Tania Rascia's Website](https://www.taniarascia.com/)
-55. [Cassidy Williams](https://cassidoo.co/)
-56. [Robin Wieruch - Freelance Full-Stack Software Engineer for AI and Product](https://www.robinwieruch.de/)
-57. [Home | Tim Smith](https://www.iamtimsmith.com/)
-58. [Maggie Appleton](https://maggieappleton.com/)
-59. [Sarah Drasner's Site](https://sarah.dev/)
-60. [Kent C. Dodds](https://kentcdodds.com/)
-61. [Wes Bos](https://wesbos.com/)
-62. [CSS { In Real Life }](https://css-irl.info/)
-63. [Hi! :: Aaron Gustafson](https://www.aaron-gustafson.com/)
-64. [ryanfiller.com](https://www.ryanfiller.com/)
-65. [launchpad](https://www.danielspatzek.com/)
+| Portfolio | Motion documented in the reference |
+| --- | --- |
+| [Phantom](https://www.landing.love/sites/ppphantom/) | Gallery & Sliders, Image Animation, Page Transition |
+| [Daiki Fujita](https://www.landing.love/sites/daikifujita-2/) | Image Animation, 3D & WebGL |
+| [Viki Studio](https://www.landing.love/sites/viki-studio/) | Image Animation, Scroll Animation |
+| [Jimmy ZZ](https://www.landing.love/sites/zzmax/) | Image Animation, Text Animation, Page Transition, 3D & WebGL |
+| [Joshua Long](https://www.landing.love/sites/jel/) | 3D & WebGL |
+| [Alaa Alnuaimi](https://www.landing.love/sites/alaa/) | Image Animation, 3D & WebGL, Cursor & Hover |
+| [6G Studio](https://www.landing.love/sites/6g-studio/) | Image Animation, Scroll Animation, 3D & WebGL |
+| [Jonatan Robin](https://www.landing.love/sites/jonatanrobin/) | 3D & WebGL |
+| [Peter Bauman](https://www.landing.love/sites/peterbauman/) | Image Animation, 3D & WebGL |
+| [Dominik Kostolnik](https://www.landing.love/sites/dkton/) | Image Animation, Text Animation, Scroll Animation, Cursor & Hover |
+| [Dominik Fojcik](https://www.landing.love/sites/fojcikdominik/) | Image Animation, Page Transition, 3D & WebGL |
+| [Thomas Gertenbach](https://www.landing.love/sites/thomasgertenbach/) | Page Transition, 3D & WebGL, Cursor & Hover, Loading |
+| [Surya Aditya](https://www.landing.love/sites/surya-aditya-2/) | Cursor & Hover |
+| [Adrien Quéchon](https://www.landing.love/sites/adrienquechon/) | 3D & WebGL, Cursor & Hover |
+| [Orchestrated](https://www.landing.love/sites/orchestrated/) | Scroll Animation, Page Transition, 3D & WebGL |
+| [Filip Zrnzević](https://www.landing.love/sites/filip/) | Gallery & Sliders, Image Animation, Scroll Animation |
+| [Kenichi Aikawa](https://www.landing.love/sites/aikawakenichi-2/) | Gallery & Sliders, Image Animation, 3D & WebGL |
+| [Yuta Abe](https://www.landing.love/sites/yutaabe/) | Image Animation, Text Animation, 3D & WebGL |
+| [Jijo](https://www.landing.love/sites/jijo/) | Image Animation, Scroll Animation, 3D & WebGL |
+| [HAOQI](https://www.landing.love/sites/haoqi/) | Image Animation, Text Animation, Scroll Animation, 3D & WebGL |
+| [Oğuz Bülbül](https://www.landing.love/sites/oguz/) | Scroll Animation, 3D & WebGL |
+| [Luke Baffait](https://www.landing.love/sites/lukebaffait/) | Image Animation, Text Animation, 3D & WebGL |
+| [BOTTEGA53](https://www.landing.love/sites/bottega53/) | Gallery & Sliders, Image Animation, Text Animation, Scroll Animation, Page Transition |
+| [Luca Nardi](https://www.landing.love/sites/aboutluca/) | Text Animation, 3D & WebGL |
+| [Julien Renvoye](https://www.landing.love/sites/julienr/) | Text Animation, Scroll Animation |
+| [Pacôme Pertant](https://www.landing.love/sites/pacomepertant/) | Image Animation, Text Animation |
+| [Glauber](https://www.landing.love/sites/glauber/) | Scroll Animation |
+| [Sofia Papadopoulou](https://www.landing.love/sites/sofiapapadopoulou/) | Text Animation, 3D & WebGL |
+| [Rolf Jensen](https://www.landing.love/sites/rolfjensen/) | Scroll Animation, 3D & WebGL |
+| [Tomasz Szmajda](https://www.landing.love/sites/itomdev/) | Scroll Animation, Page Transition, 3D & WebGL, Cursor & Hover |
+| [Michael Gatt](https://www.landing.love/sites/michaelgatt/) | Image Animation, Scroll Animation, 3D & WebGL, Cursor & Hover |
+| [Mariya Pepelanova](https://www.landing.love/sites/pepecph/) | Scroll Animation |
+| [Clément Grellier](https://www.landing.love/sites/clementgrellier-2/) | Gallery & Sliders, Image Animation, Page Transition, Loading |
+| [Felix Rieseberg](https://www.landing.love/sites/felixrieseberg/) | Scroll Animation, 3D & WebGL |
+| [Gabriel Beaugonin](https://www.landing.love/sites/gabrielbeaugonin/) | Image Animation, Scroll Animation |
+| [Léo Parpei](https://www.landing.love/sites/leoparpeix/) | Image Animation, Text Animation, Scroll Animation, Page Transition, 3D & WebGL |
+| [Artemii Lebedev](https://www.landing.love/sites/artemiilebedev-2/) | Image Animation, Scroll Animation, 3D & WebGL, Loading |
+| [Nicolás Martins](https://www.landing.love/sites/nicolas-martins/) | 3D & WebGL |
+| [Huy Phan](https://www.landing.love/sites/huyml-2/) | Image Animation, Text Animation, Scroll Animation, Loading |
+| [Jesper Landberg](https://www.landing.love/sites/jesperlandberg-2/) | Image Animation, Page Transition, 3D & WebGL |
+| [Meech213](https://www.landing.love/sites/meech213/) | Image Animation, Scroll Animation |
+| [Zauberberg](https://www.landing.love/sites/zauberbergproductions/) | Image Animation, Page Transition |
+| [Simon Holm Larsen](https://www.landing.love/sites/simonholm/) | Image Animation, Text Animation, Scroll Animation |
+| [Sam Thies](https://www.landing.love/sites/samthies/) | Gallery & Sliders, Image Animation, Scroll Animation |
+| [Rolando Olalia](https://www.landing.love/sites/rolandomolalia/) | Image Animation, Text Animation |
+| [Ricardo Chance](https://www.landing.love/sites/ricardochance/) | Text Animation, 3D & WebGL |
+| [Hon Tran](https://www.landing.love/sites/hontran-2/) | Image Animation, Text Animation, Scroll Animation |
+| [Gregor Collienne](https://www.landing.love/sites/gregorcollienne/) | Image Animation, Text Animation, Scroll Animation, Cursor & Hover |
+| [artem shcherbakov](https://www.landing.love/sites/artemartemartem/) | Image Animation, Text Animation, Page Transition, Cursor & Hover |
+| [Santalarch](https://www.landing.love/sites/santalarch/) | Gallery & Sliders, Image Animation, Scroll Animation |
+| [Ilnaz Khasanshin](https://www.landing.love/sites/ntch/) | Gallery & Sliders, Image Animation, Text Animation, Scroll Animation, 3D & WebGL |
+| [Prekesh Chavda](https://www.landing.love/sites/prekesh/) | Gallery & Sliders, 3D & WebGL, Cursor & Hover |
+| [Tapes](https://www.landing.love/sites/mihaeltomic/) | Gallery & Sliders, Image Animation, Scroll Animation, 3D & WebGL |
+| [Per Appelgren](https://www.landing.love/sites/perappelgren/) | Gallery & Sliders, Image Animation |
+| [Dave Holloway](https://www.landing.love/sites/daveholloway/) | Text Animation, Scroll Animation, Page Transition, Loading |
+| [Bruno Simon](https://www.landing.love/sites/bruno-simon-2/) | 3D & WebGL |
