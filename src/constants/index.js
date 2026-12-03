@@ -3,79 +3,70 @@ import shopping from "../assets/projects/shopping.png";
 import hiring from "../assets/projects/hiring.png";
 import recipe from "../assets/projects/recipe.png";
 
-export const RESUME_URL = "/rajan_resume_ats_144.pdf";
+export const RESUME_URL = `${import.meta.env.BASE_URL}rajan_resume_ats_144.pdf`;
 
-export const HERO_CONTENT = `I build scalable MERN apps and solid backends — clean code, real products, and DSA in C++ when the problem gets interesting.`;
+export const HERO_CONTENT =
+  "I build web apps with React and Node.js, from the screens people use to the APIs behind them.";
 
-export const ABOUT_TEXT = `Hi, I’m Rajan Mandal — a full-stack developer who enjoys building practical web apps, learning modern tools, and turning ideas into simple, polished products. I work mostly with the MERN stack and C++ for DSA, and I like creating software that feels fast, clean, and easy to use.`;
+export const ABOUT_TEXT =
+  "I’m a full-stack developer in Kolkata. I mostly work with the MERN stack and enjoy building practical web apps, from shopping and hiring tools to authentication systems. I use C++ to practice data structures and algorithms.";
 
-export const EXPERIENCES = [
-  {
-    year: "2025 - Present",
-    role: "B.Tech - Computer Science and Engineering",
-    company: "MAKAUT (Maulana Abul Kalam Azad University of Technology)",
-    description: `Pursuing Bachelor of Technology in Computer Science and Engineering with a CGPA of 7.1. Expected graduation in May 2026. Focused on Web Development, Cloud Computing, and Data Structures & Algorithms.`,
-    technologies: ["C++", "DSA", "MERN Stack", "Cloud Computing"],
-  },
-  {
-    year: "2025",
-    role: "Oracle Cloud Infrastructure Certified Developer",
-    company: "Oracle",
-    description: `Achieved Oracle Cloud Infrastructure 2025 Certified Developer Professional certification. Gained expertise in Oracle Cloud services, application deployment, resource management, and cloud architecture best practices.`,
-    technologies: ["Oracle Cloud", "Docker", "Cloud Architecture", "DevOps"],
-  },
-  {
-    year: "2024",
-    role: "Full Stack Web Development Certification",
-    company: "MERN Stack Training",
-    description: `Completed comprehensive certification in Full Stack Web Development specializing in MERN Stack. Built multiple real-world projects demonstrating proficiency in MongoDB, Express.js, React.js, and Node.js with focus on scalable web applications.`,
-    technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT"],
-  },
-  {
-    year: "2025 - Present",
-    role: "Competitive Programming",
-    company: "LeetCode & GeeksforGeeks",
-    description: `Actively solving Data Structures & Algorithms problems to strengthen problem-solving skills. Solved 100+ problems on LeetCode and 200+ on GeeksforGeeks using C++. Focused on optimizing code efficiency and mastering algorithmic thinking.`,
-    technologies: ["C++", "DSA", "Problem Solving", "Algorithms"],
-  },
+export const SKILLS = [
+  { area: "Frontend", tools: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Redux"] },
+  { area: "Backend", tools: ["Node.js", "Express", "MongoDB", "REST APIs", "JWT", "Socket.IO"] },
+  { area: "Tools", tools: ["Git", "Docker", "Postman", "Vercel", "Oracle Cloud"] },
+];
+
+export const EXPERIENCE = [
+  { title: "Oracle Cloud Infrastructure Certified Developer Professional", detail: "Oracle · 2025" },
+  { title: "Full Stack Web Development Certification", detail: "MERN Stack Training · 2024" },
+];
+
+export const EDUCATION = [
+  { title: "B.Tech in Computer Science and Engineering", detail: "Budge Budge Institute of Technology · MAKAUT" },
+  { title: "Higher secondary studies", detail: "Vision Academy, Patna · 2019–2021" },
 ];
 
 export const PROJECTS = [
   {
-    title: "MERN Authentication System",
-    image: auth,
-    description:
-      "A secure authentication platform with OTP-based email verification, password reset, and JWT-based login/logout features. Built with a RESTful backend API for seamless integration.",
-    technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT", "Bcrypt", "Nodemailer"],
-    liveLink: "https://mern-authenication-three.vercel.app/",
-    github: "https://github.com/RajanKumar5665"
+    title: "Shopping Website",
+    theme: "shop",
+    category: "E-commerce",
+    image: shopping,
+    description: "A storefront with a product catalog, cart, and checkout, plus an admin dashboard for managing products.",
+    technologies: ["React", "Redux", "shadcn/ui", "Express", "MongoDB"],
+    liveLink: "https://shoping-website-theta.vercel.app/",
+    github: "https://github.com/RajanKumar5665/shoping-website",
   },
   {
-    title: "Shopping Website",
-    image: shopping,
-    description:
-      "A full-featured shopping and ecommerce web application. Features include a modular product catalog, custom shopping cart with checkout, secure user accounts, and a responsive administrative dashboard built with Shadcn and Tailwind.",
-    technologies: ["React.js", "Tailwind CSS", "Shadcn UI", "Express.js", "Node.js", "MongoDB", "Redux"],
-    liveLink: "https://shoping-website-theta.vercel.app",
-    github: "https://github.com/RajanKumar5665"
+    title: "MERN Authentication System",
+    theme: "auth",
+    category: "Authentication",
+    image: auth,
+    description: "A standalone account system with email OTP verification, JWT-based sessions, and password reset through a REST API.",
+    technologies: ["React", "Express", "MongoDB", "JWT", "Nodemailer"],
+    liveLink: "https://mern-authenication-three.vercel.app/",
+    github: "https://github.com/RajanKumar5665/MERN-AUTHENICATION",
   },
   {
     title: "Skill Hire",
+    theme: "hiring",
+    category: "Hiring portal",
     image: hiring,
-    description:
-      "A modern freelance and professional hiring portal connecting employers with developers. Features advanced skill-based searching, application status tracking, secure candidate authentication, and job posting.",
-    technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT", "Tailwind CSS"],
+    description: "A hiring portal where employers can post jobs, search by skill, and track applications.",
+    technologies: ["React", "Express", "MongoDB", "JWT", "Tailwind CSS"],
     liveLink: "https://skill-h-ire.vercel.app/",
-    github: "https://github.com/RajanKumar5665"
+    github: "https://github.com/RajanKumar5665/SkillHIre",
   },
   {
     title: "AI Recipe Generator",
+    theme: "recipe",
+    category: "AI web app",
     image: recipe,
-    description:
-      "An intelligent recipe generation system utilizing the Gemini API. Users input available ingredients, select dietary preferences, and specify complexity to receive customized recipes with step-by-step instructions instantly.",
-    technologies: ["React.js", "Tailwind CSS", "Express.js", "Node.js", "Gemini API", "MongoDB"],
+    description: "A Gemini-powered app that turns ingredients on hand and dietary preferences into step-by-step recipes.",
+    technologies: ["React", "Express", "Gemini API", "MongoDB"],
     liveLink: "https://ai-recipe-genrator-henna.vercel.app/",
-    github: "https://github.com/RajanKumar5665"
+    github: "https://github.com/RajanKumar5665/Ai-recipe-Genrator",
   },
 ];
 
@@ -84,5 +75,5 @@ export const CONTACT = {
   phoneNo: "+91 9693153290",
   email: "rk4009023@gmail.com",
   linkedin: "https://www.linkedin.com/in/rajan-mandal-64b426294",
-  github: "https://github.com/RajanKumar5665"
+  github: "https://github.com/RajanKumar5665",
 };
