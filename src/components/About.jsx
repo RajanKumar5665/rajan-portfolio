@@ -1,287 +1,123 @@
-import { motion } from "framer-motion";
-import { ABOUT_TEXT } from "../constants";
-import profilePic from "../assets/profileimg.png";
-import { FaGithub, FaCode, FaBrain, FaCloud, FaFolderOpen, FaAward } from "react-icons/fa";
-import { FaLinkedin, FaYoutube, FaXTwitter } from "react-icons/fa6";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { ArrowUpRight, Asterisk } from "lucide-react";
+import { site } from "../config/site";
+import { education, processSteps, skills } from "../data/experience";
+import { MaskReveal, Reveal, ScrollWords } from "../hooks/motion";
+import { useMotionPref } from "../hooks/motionCore";
 
-const About = ({ onBackHome, onNavigateHomeSection }) => {
-  const footerLinks = [
-    { label: "About", action: () => onBackHome?.() },
-    { label: "Projects", action: () => onNavigateHomeSection?.("#projects") },
-    { label: "Experience", action: () => onNavigateHomeSection?.("#experience") },
-    { label: "Contact", action: () => onNavigateHomeSection?.("#contact") },
-  ];
+const { identity } = site;
+const toolkit = skills.flatMap((g) => g.items);
 
-  const stats = [
-    {
-      value: "300+",
-      label: "DSA Problems Solved",
-      icon: <FaBrain className="text-purple-400 text-xl" />,
-      glow: "hover:shadow-purple-500/10 hover:border-purple-500/30",
-    },
-    {
-      value: "4+",
-      label: "Featured Projects",
-      icon: <FaFolderOpen className="text-cyan-400 text-xl" />,
-      glow: "hover:shadow-cyan-500/10 hover:border-cyan-500/30",
-    },
-    {
-      value: "OCI",
-      label: "Oracle Cloud Certified",
-      icon: <FaAward className="text-amber-400 text-xl" />,
-      glow: "hover:shadow-amber-500/10 hover:border-amber-500/30",
-    },
-  ];
-
-  const principles = [
-    {
-      title: "Clean & Modern Code",
-      description: "Writing maintainable, scalable, and optimized code with deep focus on design patterns.",
-      icon: <FaCode className="text-cyan-400" />,
-    },
-    {
-      title: "Cloud & DevOps Solutions",
-      description: "Oracle Certified Developer. Designing secure architectures using Docker and Cloud services.",
-      icon: <FaCloud className="text-indigo-400" />,
-    },
-    {
-      title: "Competitive Programming",
-      description: "Active problem solver on LeetCode and GFG with a strong command of Data Structures & Algorithms in C++.",
-      icon: <FaBrain className="text-purple-400" />,
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { type: "spring", stiffness: 100, damping: 15 },
-    },
-  };
-
+function Steps() {
+  const ref = useRef(null);
+  const { enabled } = useMotionPref();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
-    <motion.div
-      className="pt-28 pb-16"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="max-w-6xl mx-auto">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr] items-start">
-          
-          {/* Left Column: Heading & Detailed Bio */}
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="space-y-8"
-          >
-            <motion.div variants={itemVariants} className="space-y-4">
-              <span className="hero-status-badge">
-                <span className="hero-status-dot" />
-                01 // ABOUT_MODULE
-              </span>
-              <h1 className="hero-name text-4xl md:text-5xl mt-4">
-                RAJAN
-                <br />
-                <span className="hero-name-accent">
-                  MANDAL<span className="hero-name-dot">.</span>
-                </span>
-              </h1>
-            </motion.div>
-
-            <motion.div 
-              variants={itemVariants} 
-              className="cyber-card p-6 space-y-6 font-mono text-[0.78rem] leading-relaxed text-stone-400"
-            >
-              <p className="font-medium text-white">{ABOUT_TEXT}</p>
-              <p>
-                I&apos;ve always been passionate about technology, design, and building things that solve practical problems. My journey has taken me through full-stack web development, algorithmic problem solving, and cloud computing — all driven by a love for learning and making complex ideas feel simple and highly usable.
-              </p>
-              <p>
-                As a developer, I care about performance, clean architecture, and fluid user experiences. I enjoy learning continuously and using that knowledge to craft polished products, one codebase at a time.
-              </p>
-            </motion.div>
-
-            {/* Core Values/Principles Cards */}
-            <motion.div variants={itemVariants} className="space-y-6">
-              <h2 className="text-2xl font-bold text-white tracking-tight">Core Competencies</h2>
-              <div className="grid gap-4 sm:grid-cols-3">
-                {principles.map((pr, idx) => (
-                  <motion.div
-                    key={idx}
-                    whileHover={{ y: -4 }}
-                    className="cyber-card p-5 flex flex-col gap-3"
-                  >
-                    <div className="p-2.5 rounded-lg bg-stone-800 w-fit text-xl">
-                      {pr.icon}
-                    </div>
-                    <h3 className="font-bold text-white text-base">{pr.title}</h3>
-                    <p className="text-xs text-stone-400 leading-relaxed">{pr.description}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Right Column: Profile, Socials & Live Stats */}
-          <div className="space-y-8 lg:sticky lg:top-24">
-            <div className="flex flex-col items-center">
-              <div className="w-full max-w-[360px]">
-                {/* Profile Image with outline glows */}
-                <motion.div
-                  className="relative group cursor-pointer"
-                  whileHover={{ y: -6, scale: 1.01 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                >
-                  <div className="absolute -inset-1 rounded-[2.1rem] bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 opacity-30 group-hover:opacity-80 blur transition duration-500" />
-                  <img
-                    src={profilePic}
-                    alt="Rajan Mandal"
-                    className="relative w-full aspect-[4/5] object-cover rounded-[2rem] shadow-2xl border border-white/10"
-                  />
-                </motion.div>
-
-                {/* Social media links */}
-                <div className="mt-5 flex items-center justify-center gap-5 text-stone-500">
-                  <motion.a 
-                    whileHover={{ scale: 1.15, color: "#fff" }} 
-                    whileTap={{ scale: 0.95 }}
-                    href="https://www.youtube.com/" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    aria-label="YouTube" 
-                    className="hover:text-white transition-colors"
-                  >
-                    <FaYoutube className="text-xl" />
-                  </motion.a>
-                  <motion.a 
-                    whileHover={{ scale: 1.15, color: "#fff" }} 
-                    whileTap={{ scale: 0.95 }}
-                    href="https://x.com/" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    aria-label="Twitter/X" 
-                    className="hover:text-white transition-colors"
-                  >
-                    <FaXTwitter className="text-xl" />
-                  </motion.a>
-                  <motion.a 
-                    whileHover={{ scale: 1.15, color: "#fff" }} 
-                    whileTap={{ scale: 0.95 }}
-                    href="https://www.linkedin.com/in/rajan-mandal-64b426294" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    aria-label="LinkedIn" 
-                    className="hover:text-white transition-colors"
-                  >
-                    <FaLinkedin className="text-xl" />
-                  </motion.a>
-                  <motion.a 
-                    whileHover={{ scale: 1.15, color: "#fff" }} 
-                    whileTap={{ scale: 0.95 }}
-                    href="https://github.com/RajanKumar5665" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    aria-label="GitHub" 
-                    className="hover:text-white transition-colors"
-                  >
-                    <FaGithub className="text-xl" />
-                  </motion.a>
-                </div>
-              </div>
+    <div className="steps-wrap" ref={ref}>
+      {enabled && <motion.span className="steps-progress" style={{ scaleY }} aria-hidden="true" />}
+      <ol className="steps">
+        {processSteps.map((s, i) => (
+          <Reveal as="li" key={s.step} delay={i * 0.08} className="step">
+            <span className="step-num">{s.step}</span>
+            <span className="step-dot" aria-hidden="true" />
+            <div>
+              <h4 className="step-title">{s.title}</h4>
+              <p className="step-text">{s.text}</p>
             </div>
+          </Reveal>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
-            {/* Interactive Stats Panel */}
-            <div className="grid gap-4 grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 max-w-[360px] mx-auto w-full">
-              {stats.map((stat, idx) => (
-                <motion.div
-                  key={idx}
-                  whileHover={{ scale: 1.03 }}
-                  className={`p-4 rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center gap-4 transition-all duration-300 shadow-md ${stat.glow}`}
-                >
-                  <div className="p-3 rounded-xl bg-stone-800/80">
-                    {stat.icon}
-                  </div>
-                  <div>
-                    <div className="text-2xl font-extrabold text-white font-sans">{stat.value}</div>
-                    <div className="text-xs text-stone-400 font-medium">{stat.label}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Back Home Button */}
-            <div className="flex justify-center max-w-[360px] mx-auto w-full">
-              <motion.button
-                onClick={onBackHome}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-full rounded-full border border-white/10 bg-white/5 hover:bg-white/10 px-6 py-3.5 font-bold text-white transition-colors shadow-lg"
-              >
-                Back to Home
-              </motion.button>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Cohesive Footer */}
-        <footer className="mt-20 flex flex-col items-center justify-center gap-6 border-t border-white/10 pt-10 pb-4 text-center">
-          <div className="flex items-center gap-3">
-            <img
-              src={profilePic}
-              alt="Rajan Mandal"
-              className="h-10 w-10 rounded-full object-cover ring-1 ring-white/10"
-            />
-            <span className="text-2xl font-black tracking-[-0.04em] text-white">Rajan Mandal</span>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-stone-300">
-            {footerLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={link.action}
-                className="transition-colors hover:text-white"
-              >
-                {link.label}
-              </button>
+export default function About() {
+  return (
+    <section id="about" className="section" aria-labelledby="about-title">
+      <div className="container">
+        <div className="about-top">
+          <Reveal>
+            <span className="eyebrow">02 / Behind the code</span>
+            <h2 id="about-title" className="block-title">
+              <MaskReveal>More than code</MaskReveal>
+              <br />
+              <MaskReveal delay={0.1}>
+                Building <span className="accent">products</span>
+              </MaskReveal>
+            </h2>
+          </Reveal>
+          <div className="about-copy">
+            <ScrollWords text={identity.about[0]} className="about-lead" />
+            {identity.about.slice(1).map((para) => (
+              <Reveal key={para}>
+                <p className="about-para">{para}</p>
+              </Reveal>
             ))}
           </div>
+        </div>
 
-          <div className="flex items-center gap-8 text-stone-500">
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="transition-colors hover:text-white">
-              <FaYoutube className="text-xl" />
-            </a>
-            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X" className="transition-colors hover:text-white">
-              <FaXTwitter className="text-xl" />
-            </a>
-            <a href="https://www.linkedin.com/in/rajan-mandal-64b426294" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition-colors hover:text-white">
-              <FaLinkedin className="text-xl" />
-            </a>
-            <a href="https://github.com/RajanKumar5665" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition-colors hover:text-white">
-              <FaGithub className="text-xl" />
-            </a>
-          </div>
+        <div className="about-cols">
+          <Reveal className="about-col">
+            <h3 className="col-title">Expertise &amp; skills</h3>
+            {education.length > 0 && (
+              <>
+                <p className="col-label">Education &amp; learning</p>
+                <ul className="edu-list">
+                  {education.map((e) => (
+                    <li key={e.title} className="edu-item">
+                      <span className="edu-head">
+                        <span className="edu-title">{e.title}</span>
+                        <span className="edu-period">{e.period}</span>
+                      </span>
+                      <span className="edu-org">
+                        {e.org}
+                        {e.result ? `, ${e.result}` : ""}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="col-label">Tech toolkit</p>
+            <ul className="tool-chips">
+              {toolkit.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            {identity.hobbies?.length > 0 && (
+              <p className="about-hobbies">
+                <span className="handwritten">off the keyboard</span> {identity.hobbies.join(", ")}
+              </p>
+            )}
+          </Reveal>
 
-          <p className="pt-2 text-sm text-stone-600">
-            © {new Date().getFullYear()} Rajan Kumar — Built with React + Tailwind CSS
-          </p>
-        </footer>
+          {processSteps.length > 0 && (
+            <Reveal className="about-col" delay={0.1}>
+              <h3 className="col-title">From idea to launch</h3>
+              <Steps />
+            </Reveal>
+          )}
+
+          <Reveal className="quote-card" delay={0.2}>
+            <span className="quote-mark" aria-hidden="true">
+              “
+            </span>
+            <blockquote className="quote-text">
+              From the first <span>schema</span> to a product people <span>actually use</span>
+            </blockquote>
+            <p className="quote-sign">{identity.firstName}</p>
+            <a href="#contact" className="quote-cta">
+              Let’s build
+              <br />
+              something real
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <Asterisk className="quote-star" size={26} aria-hidden="true" />
+          </Reveal>
+        </div>
       </div>
-    </motion.div>
+    </section>
   );
-};
-
-export default About;
+}

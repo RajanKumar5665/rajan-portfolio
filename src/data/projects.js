@@ -1,0 +1,130 @@
+// Project records. Add entries here; the spotlight, list, filters, search and dialog update automatically.
+// - Screenshots: put a PNG in src/assets/projects, add its name to scripts/optimize-images.mjs,
+//   run `npm run images`, then use cover("name").
+// - No screenshot yet? Leave coverImage "" — the card draws an icon cover using `icon` and `hue`.
+//   Icons: kanban | school | cart | gym | temple (see src/components/ProjectCover.jsx).
+// - Leave a URL "" to hide its button. Empty tools/highlights arrays are hidden too.
+// - The first project with featured: true is shown as the large spotlight.
+
+const cover = (name) => ({
+  coverImage: `/assets/projects/${name}-1200.webp`,
+  coverSrcSet: `/assets/projects/${name}-640.webp 640w, /assets/projects/${name}-1200.webp 1200w`,
+});
+
+export const projects = [
+  {
+    id: "taskflow",
+    title: "TaskFlow",
+    subtitle: "Project management",
+    category: "SaaS",
+    year: "",
+    summary: "One calm workspace where teams plan projects, assign work and talk, with boards, calendar, chat and video calls in one place.",
+    description:
+      "TaskFlow brings a team’s plan, people and conversations together. Projects get a task board and progress tracking, deadlines and milestones live in a shared calendar, and every project has its own chat and video calls so discussion stays next to the work. Role based permissions keep each person focused on what they own.",
+    role: "",
+    highlights: [
+      "Kanban task boards with project progress tracking",
+      "Calendar for due dates and milestones",
+      "Project chat and video calls",
+      "Role based permissions and team invites",
+      "Project summaries and analytics",
+    ],
+    tools: [],
+    ...cover("taskflow"),
+    icon: "kanban",
+    hue: "#5b4cf0",
+    liveUrl: "https://taskflo.duckdns.org/",
+    sourceUrl: "",
+    featured: true,
+  },
+  {
+    id: "coaching-school-management",
+    title: "Coaching & School Management",
+    subtitle: "Multi tenant education SaaS",
+    category: "SaaS",
+    year: "",
+    summary: "A SaaS platform that runs schools and coaching institutes, from admissions and timetables to exams and fees.",
+    description:
+      "A multi tenant management system for schools and coaching institutes. The platform team uses an operator console to set up institutes, plans and billing, while each institute’s owners and teachers run their daily work from their own portal.",
+    role: "",
+    highlights: [
+      "Operator console for institutes, plans and billing",
+      "Institute portal for owners and teachers",
+      "Admissions, students, attendance, timetable and homework",
+      "Examinations, fees and online payments",
+      "Multi branch, multi tenant architecture",
+    ],
+    tools: ["React 19", "Vite", "Node.js", "Express 5", "PostgreSQL", "Razorpay"],
+    coverImage: "",
+    coverSrcSet: "",
+    icon: "school",
+    hue: "#1f9d8b",
+    liveUrl: "",
+    sourceUrl: "",
+    featured: false,
+  },
+  {
+    id: "ecommerce-shopping",
+    title: "Ecommerce Store",
+    subtitle: "MERN shopping platform",
+    category: "Ecommerce",
+    year: "2025",
+    summary: "A full MERN store with cart, filters, order tracking, reviews, an admin dashboard and PayPal payments.",
+    description:
+      "Built during my CodSoft internship: a complete ecommerce flow with an admin dashboard and a customer storefront. Media uploads go through Cloudinary, global state is handled with Redux Toolkit, and protected routes use JWT with role based access for admins and customers.",
+    role: "Full stack developer (internship project)",
+    highlights: [
+      "15+ REST APIs with optimised MongoDB schemas",
+      "JWT authentication with role based access (Admin & Customer)",
+      "Cart, filters, order tracking, reviews and PayPal checkout",
+      "Cloudinary media uploads and Redux Toolkit state",
+    ],
+    tools: ["React.js", "Redux Toolkit", "Tailwind CSS", "Shadcn UI", "Node.js", "Express.js", "MongoDB", "Cloudinary", "PayPal"],
+    ...cover("shopping"),
+    icon: "cart",
+    hue: "#c2410c",
+    liveUrl: "https://shoping-website-theta.vercel.app",
+    sourceUrl: "https://github.com/RajanKumar5665",
+    featured: false,
+  },
+  {
+    id: "gym-management",
+    title: "Gym Management",
+    subtitle: "Management system",
+    category: "Management",
+    year: "",
+    summary: "A management system built for gyms.",
+    // TODO(Rajan): add what it does, your role and the stack.
+    description: "A management system built for gyms. More details coming soon.",
+    role: "",
+    highlights: [],
+    tools: [],
+    coverImage: "",
+    coverSrcSet: "",
+    icon: "gym",
+    hue: "#d97706",
+    liveUrl: "",
+    sourceUrl: "",
+    featured: false,
+  },
+  {
+    id: "temple-management",
+    title: "Temple Management",
+    subtitle: "Management system",
+    category: "Management",
+    year: "",
+    summary: "A management system built for temples.",
+    // TODO(Rajan): add what it does, your role and the stack.
+    description: "A management system built for temples. More details coming soon.",
+    role: "",
+    highlights: [],
+    tools: [],
+    coverImage: "",
+    coverSrcSet: "",
+    icon: "temple",
+    hue: "#b91c5c",
+    liveUrl: "",
+    sourceUrl: "",
+    featured: false,
+  },
+];
