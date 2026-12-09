@@ -5,9 +5,24 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  // Set to your deployed domain (e.g. "https://your-domain.com") to emit
-  // canonical + og:url tags. Left empty until a domain exists.
-  websiteUrl: "",
+  // Live domain. Drives canonical, og:url, sitemap.xml and robots.txt.
+  websiteUrl: "https://rajanworks.online",
+  // Paste the content value of Google Search Console's HTML tag here to verify the site.
+  googleSiteVerification: "",
+  // Words people may search for; used in the meta keywords and structured data.
+  keywords: [
+    "Rajan Mandal",
+    "Rajan Mandal software engineer",
+    "Rajan Mandal portfolio",
+    "Rajan works",
+    "rajanworks",
+    "full stack developer Delhi",
+    "MERN stack developer",
+    "React developer",
+    "Node.js developer",
+    "SaaS developer",
+    "freelance web developer India",
+  ],
 
   identity: {
     fullName: "Rajan Mandal",
